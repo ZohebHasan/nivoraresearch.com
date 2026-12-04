@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nivora Research</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<style>
+/* A static copy of the web landing (nivora-web LandingScreen.tsx +
+   IntroLanguageSequence.tsx). Same tokens, sizes, timings and easings;
+   the Sign in / Create account pair is replaced by one line. */
+:root{
+  --bg:#ffffff; --text:rgb(10,10,10); --muted:rgb(110,110,110);
+  --font:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --inOutQuad:cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:rgb(12,12,12); --text:rgb(245,245,245); --muted:rgb(162,162,162); color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:rgb(12,12,12); --text:rgb(245,245,245); --muted:rgb(162,162,162); color-scheme:dark; }
+
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+main{flex:1;display:grid;place-items:center;padding:0 24px;overflow:hidden}
+.lift{grid-area:1/1;will-change:transform;transition:transform 580ms var(--inOutQuad)}
+.seq{position:relative;overflow:hidden}
+.seq img{display:block;max-width:none;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.half{position:absolute;top:0;bottom:0;overflow:hidden;will-change:transform,opacity}
+.soon{grid-area:1/1;margin:0;text-align:center;font-size:16px;font-weight:400;line-height:22px;letter-spacing:0;
+  color:var(--text);opacity:0;will-change:transform,opacity;
+  transition:opacity 360ms var(--inOutQuad),transform 360ms var(--inOutQuad)}
+footer{padding:16px 24px;text-align:center;opacity:0;transition:opacity 360ms var(--inOutQuad)}
+footer span{display:block;font-size:12px;font-weight:400;line-height:17px;color:var(--muted)}
+footer span span{display:inline}
+.instant .lift,.instant .soon,.instant footer{transition:none!important}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <main>
+    <div class="lift" id="lift">
+      <div class="seq" id="seq">
+        <div class="half" id="word"><img id="wordImg" alt="Nivora Research" draggable="false"></div>
+        <div class="half" id="mark" aria-hidden="true"><img id="markImg" alt="" draggable="false"></div>
+      </div>
+    </div>
+    <p class="soon" id="soon">Coming January 2027.</p>
+  </main>
+  <footer id="foot"><span>© <span id="yr">2026</span> Nivora Research, Inc.</span></footer>
+</div>
+<script>
+(function(){
+  // LandingScreen.tsx
+  var INTRO_HOLD_MS = 1150, INTRO_LOGO_SETTLE_MS = 260, LIFT_MS = 580;
+  var LOGO_ASPECT = 285 / 202, LOGO_MAX_W = 320, LOGO_MIN_W = 200, LOGO_VIEWPORT_FRACTION = 0.24;
+  var GAP = 40;                 // SPACE.section
+  var LINE_H = 22;              // the line's box, where the actions box sat
+  var RISE_PX = 16;             // authTimings.actionTranslateYStartPx
+  // IntroLanguageSequence.tsx
+  var NAMES = ['english', 'bangla', 'japaneese', 'hindi', 'mandarin', 'arabic'];
+  var ICON_CENTRE_FRACTION = (0.107 + 0.298) / 2, SPLIT_FRACTION = 0.322;
+  var DRAW_MS = 560, PAUSE_MS = 400, LAUNCH_MS = 340, REST_MS = 1500, SETTLE_MS = 260, FIRST_REST_MS = 420;
+  var DRAW_EASING = 'cubic-bezier(0.455, 0.03, 0.515, 0.955)';
+  var LAUNCH_EASING = 'cubic-bezier(0.34, 1.36, 0.64, 1)';
+  var FADE_EASING = 'cubic-bezier(0.645, 0.045, 0.355, 1.000)';
+
+  var page = document.getElementById('page'), lift = document.getElementById('lift'), seq = document.getElementById('seq');
+  var word = document.getElementById('word'), mark = document.getElementById('mark');
+  var wordImg = document.getElementById('wordImg'), markImg = document.getElementById('markImg');
+  var soon = document.getElementById('soon'), foot = document.getElementById('foot');
+  try { document.getElementById('yr').textContent = String(new Date().getFullYear()); } catch (e) {}
+
+  var reduced = false;
+  try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var darkMq = null; try { darkMq = matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
+  function isDark(){
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t === 'dark') return true; if (t === 'light') return false;
+    return !!(darkMq && darkMq.matches);
+  }
+  function src(i){ return 'nivoraResearch/' + NAMES[i] + (isDark() ? 'Dark' : 'Light') + '.png'; }
+  function preload(){ for (var i = 0; i < NAMES.length; i++) { var im = new Image(); im.src = src(i); } }
+
+  var index = 0, lifted = false, breathing = false, hasCycled = false, timers = [];
+  var leg = { slide: 0, text: 1, ms: 0, slideEase: DRAW_EASING, textEase: FADE_EASING };
+  var g = { split: 0, slide: 0 };
+
+  function paintImages(){ wordImg.src = src(index); markImg.src = src(0); }
+  function paintLeg(){
+    var tx = 'translateX(' + (leg.slide * g.slide) + 'px)';
+    word.style.transition = 'opacity ' + leg.ms + 'ms ' + leg.textEase + ', transform ' + leg.ms + 'ms ' + leg.slideEase;
+    mark.style.transition = 'transform ' + leg.ms + 'ms ' + leg.slideEase;
+    word.style.opacity = leg.text; word.style.transform = tx; mark.style.transform = tx;
+  }
+
+  function layout(){
+    var vw = window.innerWidth;
+    var w = Math.min(LOGO_MAX_W, Math.max(LOGO_MIN_W, Math.round(vw * LOGO_VIEWPORT_FRACTION)));
+    var h = Math.round(w / LOGO_ASPECT);
+    var contained = Math.min(w, h), inset = (w - contained) / 2;
+    g.split = inset + contained * SPLIT_FRACTION;
+    g.slide = Math.max(0, w / 2 - (inset + contained * ICON_CENTRE_FRACTION));
+    seq.style.width = w + 'px'; seq.style.height = h + 'px';
+    [wordImg, markImg].forEach(function(im){ im.style.width = w + 'px'; im.style.height = h + 'px'; });
+    word.style.left = g.split + 'px'; word.style.right = '0'; wordImg.style.marginLeft = (-g.split) + 'px';
+    mark.style.left = '0'; mark.style.width = g.split + 'px';
+    var up = (GAP + LINE_H) / 2, drop = (GAP + h) / 2;
+    lift.style.transform = 'translateY(' + (lifted ? -up : 0) + 'px)';
+    soon.style.transform = 'translateY(' + (drop + (lifted ? 0 : RISE_PX)) + 'px)';
+    paintLeg();
+  }
+
+  function clear(){ timers.forEach(clearTimeout); timers = []; }
+  function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+  function cycle(){
+    clear();
+    if (reduced) return;
+    if (!breathing || g.slide <= 0) { leg = { slide: 0, text: 1, ms: SETTLE_MS, slideEase: DRAW_EASING, textEase: FADE_EASING }; hasCycled = false; paintLeg(); return; }
+    var first = !hasCycled, pre = first ? FIRST_REST_MS : LAUNCH_MS + REST_MS;
+    if (!first) { leg = { slide: 0, text: 1, ms: LAUNCH_MS, slideEase: LAUNCH_EASING, textEase: FADE_EASING }; paintLeg(); }
+    at(pre, function(){ leg = { slide: 1, text: 0, ms: DRAW_MS, slideEase: DRAW_EASING, textEase: FADE_EASING }; paintLeg(); });
+    at(pre + DRAW_MS + PAUSE_MS, function(){ hasCycled = true; index = (index + 1) % NAMES.length; wordImg.src = src(index); cycle(); });
+  }
+
+  function startBreathing(){ if (breathing) return; breathing = true; cycle(); }
+  function doLift(){ lifted = true; layout(); soon.style.opacity = '1'; foot.style.opacity = '1'; }
+
+  preload(); paintImages(); layout();
+  window.addEventListener('resize', layout);
+  if (darkMq && darkMq.addEventListener) darkMq.addEventListener('change', function(){ preload(); paintImages(); });
+
+  if (reduced) { page.classList.add('instant'); doLift(); return; }
+  lift.addEventListener('transitionend', function(e){ if (e.target === lift && e.propertyName === 'transform') startBreathing(); });
+  setTimeout(function(){ requestAnimationFrame(doLift); setTimeout(startBreathing, LIFT_MS + 60); }, INTRO_HOLD_MS + INTRO_LOGO_SETTLE_MS);
+})();
+</script>
+</body>
+</html>
