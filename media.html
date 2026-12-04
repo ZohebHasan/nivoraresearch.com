@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Media – Nivora Research</title>
+<meta name="description" content="For interviews and press inquiries.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* Same tokens as index.html */
+:root{
+  --bg:#ffffff; --text:rgb(10,10,10); --muted:rgb(110,110,110);
+  --font:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --inOutQuad:cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:rgb(12,12,12); --text:rgb(245,245,245); --muted:rgb(162,162,162); color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:rgb(12,12,12); --text:rgb(245,245,245); --muted:rgb(162,162,162); color-scheme:dark; }
+
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+.home{display:block;padding:8px;margin:-8px}
+.home img{display:block;width:21px;height:24px}
+.top nav{display:flex;gap:20px}
+.top nav a{font-size:13px;line-height:17px;color:var(--muted);text-decoration:none;padding:12px 0;margin:-12px 0;transition:color 160ms var(--inOutQuad)}
+.top nav a:hover,.top nav a:focus-visible,.top nav a[aria-current="page"]{color:var(--text)}
+main{flex:1;display:grid;place-items:center;padding:0 24px}
+.body{max-width:440px;text-align:center;animation:rise 360ms var(--inOutQuad) both}
+h1{margin:0;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-0.01em}
+.lead{margin:8px 0 0;font-size:16px;line-height:22px;color:var(--muted)}
+.mail{display:inline-block;margin-top:24px;font-size:16px;line-height:22px;color:var(--text);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.more{display:block;width:max-content;margin:16px auto 0;font-size:13px;line-height:17px;color:var(--muted);text-decoration:none;transition:color 160ms var(--inOutQuad)}
+.more:hover,.more:focus-visible{color:var(--text)}
+footer{padding:16px 24px;text-align:center}
+footer span{display:block;font-size:12px;font-weight:400;line-height:17px;color:var(--muted)}
+footer span span{display:inline}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.body{animation:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="home" href="./" aria-label="Nivora Research"><picture><source srcset="brand/mark-dark.png" media="(prefers-color-scheme: dark)"><img src="brand/mark.png" alt=""></picture></a>
+    <nav aria-label="Company"><a href="investors">Investors</a><a href="media" aria-current="page">Media</a><a href="partners">Partners</a></nav>
+  </header>
+  <main>
+    <div class="body">
+      <h1>Media</h1>
+      <p class="lead">For interviews and press inquiries.</p>
+      <a class="mail" href="mailto:press@nivoraresearch.com">press@nivoraresearch.com</a>
+      <a class="more" href="brand/nivora-research-logos.zip" download>Download our logos</a>
+    </div>
+  </main>
+  <footer><span>© <span id="yr">2026</span> Nivora Research, Inc.</span></footer>
+</div>
+<script>try{document.getElementById('yr').textContent=String(new Date().getFullYear())}catch(e){}</script>
+</body>
+</html>
