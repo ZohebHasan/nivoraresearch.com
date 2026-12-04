@@ -39,8 +39,11 @@ footer{padding:16px 24px;text-align:center;opacity:0;transition:opacity 360ms va
 .top nav{display:flex;gap:20px}
 .top a{font-size:13px;line-height:17px;color:var(--muted);text-decoration:none;padding:12px 0;margin:-12px 0;transition:color 160ms var(--inOutQuad)}
 .top a:hover,.top a:focus-visible{color:var(--text)}
-footer span{display:block;font-size:12px;font-weight:400;line-height:17px;color:var(--muted)}
-footer span span{display:inline}
+/* The disclaimer, then the copyright with Privacy and Terms beside it; the same footer on every page */
+footer p{margin:0;font-size:12px;font-weight:400;line-height:17px;color:var(--muted);text-wrap:balance}
+footer .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:0 16px;margin-top:6px}
+footer a{color:var(--muted);text-decoration:none;padding:12px 0;margin:-12px 0;transition:color 160ms var(--inOutQuad)}
+footer a:hover,footer a:focus-visible{color:var(--text)}
 .instant .lift,.instant .soon,.instant footer,.instant .top{transition:none!important}
 </style>
 </head>
@@ -56,7 +59,10 @@ footer span span{display:inline}
     </div>
     <p class="soon" id="soon">January 2027.</p>
   </main>
-  <footer id="foot"><span>© <span id="yr">2026</span> Nivora Research, Inc.</span></footer>
+  <footer id="foot">
+    <p>Nivora Research is a research company, not a broker-dealer or investment adviser.</p>
+    <p class="legal"><span>© <span id="yr">2026</span> Nivora Research, Inc.</span><a href="legal/privacy/">Privacy</a><a href="legal/terms/">Terms</a></p>
+  </footer>
 </div>
 <script>
 (function(){

@@ -42,8 +42,11 @@ main{flex:1;display:grid;place-items:center;padding:0 28px}
 .more:hover,.more:focus-visible{color:var(--text)}
 
 footer{padding:16px 24px;text-align:center}
-footer span{display:block;font-size:12px;font-weight:400;line-height:17px;color:var(--muted)}
-footer span span{display:inline}
+/* Same footer as index.html */
+footer p{margin:0;font-size:12px;font-weight:400;line-height:17px;color:var(--muted);text-wrap:balance}
+footer .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:0 16px;margin-top:6px}
+footer a{color:var(--muted);padding:12px 0;margin:-12px 0;transition:color 160ms var(--inOutQuad)}
+footer a:hover,footer a:focus-visible{color:var(--text)}
 
 @media (max-width:600px){
   header{padding-left:25px;padding-right:25px}
@@ -66,7 +69,10 @@ footer span span{display:inline}
       <a class="more" href="brand/nivora-research-logos.zip" download>Download our logos</a>
     </div>
   </main>
-  <footer><span>© <span id="yr">2026</span> Nivora Research, Inc.</span></footer>
+  <footer>
+    <p>Nivora Research is a research company, not a broker-dealer or investment adviser.</p>
+    <p class="legal"><span>© <span id="yr">2026</span> Nivora Research, Inc.</span><a href="legal/privacy/">Privacy</a><a href="legal/terms/">Terms</a></p>
+  </footer>
 </div>
 <script>try{document.getElementById('yr').textContent=String(new Date().getFullYear())}catch(e){}</script>
 </body>
