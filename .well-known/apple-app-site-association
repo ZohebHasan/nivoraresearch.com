@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9A2FHV4DRH.com.nivoraresearch.app"],
+        "components": [
+          { "/": "/u/?*", "comment": "A person's public profile, the link the app's Share Profile screen hands out: https://nivoraresearch.com/u/<handle>" }
+        ]
+      }
+    ]
+  }
+}

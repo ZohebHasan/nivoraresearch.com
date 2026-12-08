@@ -15,13 +15,19 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://nivoraresearch.com/#organization","name":"Nivora Research","legalName":"Nivora Research, Inc.","url":"https://nivoraresearch.com/","logo":"https://nivoraresearch.com/favicon.png"},
-{"@type":"WebSite","@id":"https://nivoraresearch.com/#website","name":"Nivora Research","url":"https://nivoraresearch.com/","publisher":{"@id":"https://nivoraresearch.com/#organization"}}
+{"@type":"Organization","@id":"https://nivoraresearch.com/#organization","name":"Nivora Research","legalName":"Nivora Research, Inc.","url":"https://nivoraresearch.com/","description":"Nivora Research is a quantitative research and development company.","logo":{"@type":"ImageObject","@id":"https://nivoraresearch.com/#logo","url":"https://nivoraresearch.com/icon-512.png","contentUrl":"https://nivoraresearch.com/icon-512.png","width":512,"height":512,"caption":"Nivora Research"},"image":{"@id":"https://nivoraresearch.com/#logo"},"duns":"150118751","contactPoint":[
+{"@type":"ContactPoint","contactType":"investor inquiries","description":"For investor inquiries","email":"investors@nivoraresearch.com","url":"https://nivoraresearch.com/investors"},
+{"@type":"ContactPoint","contactType":"press and interviews","description":"For press and interviews","email":"press@nivoraresearch.com","url":"https://nivoraresearch.com/media"},
+{"@type":"ContactPoint","contactType":"partnerships","description":"For brokerages, data providers and other partners","email":"hello@nivoraresearch.com","url":"https://nivoraresearch.com/partnerships"}]},
+{"@type":"WebSite","@id":"https://nivoraresearch.com/#website","name":"Nivora Research","url":"https://nivoraresearch.com/","inLanguage":"en","publisher":{"@id":"https://nivoraresearch.com/#organization"}}
 ]}
 </script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="icon" type="image/png" href="favicon-dark.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
 <style>
 /* A static copy of the web landing (nivora-web LandingScreen.tsx +
    IntroLanguageSequence.tsx). Same tokens, sizes, timings and easings;
@@ -45,6 +51,7 @@ main{flex:1;display:grid;place-items:center;padding:0 24px;overflow:hidden}
 .seq{position:relative;overflow:hidden}
 .seq img{display:block;max-width:none;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .half{position:absolute;top:0;bottom:0;overflow:hidden;will-change:transform,opacity}
+h1.half{margin:0;font:inherit}
 .soon{grid-area:1/1;margin:0;text-align:center;font-size:16px;font-weight:400;line-height:22px;letter-spacing:0;
   color:var(--text);opacity:0;will-change:transform,opacity;
   transition:opacity 360ms var(--inOutQuad),transform 360ms var(--inOutQuad)}
@@ -69,8 +76,8 @@ footer .fine+.fine{margin-top:8px}
   <main>
     <div class="lift" id="lift">
       <div class="seq" id="seq">
-        <div class="half" id="word"><img id="wordImg" alt="Nivora Research" draggable="false"></div>
-        <div class="half" id="mark" aria-hidden="true"><img id="markImg" alt="" draggable="false"></div>
+        <h1 class="half" id="word"><img id="wordImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Nivora Research" draggable="false"></h1>
+        <div class="half" id="mark" aria-hidden="true"><img id="markImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" draggable="false"></div>
       </div>
     </div>
     <p class="soon" id="soon">January 2027.</p>
