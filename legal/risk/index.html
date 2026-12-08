@@ -114,6 +114,12 @@ display: block; height: 32px; width: calc(32px * 343 / 96); flex: none; backgrou
 -webkit-mask: var(--word-img) center / contain no-repeat;
 mask: var(--word-img) center / contain no-repeat;
 }
+/* Text a crawler and a screen reader read but nobody sees: the wordmark is a CSS mask with no
+text, so the lockup carries its name here. Out of flow (no flex gap), 1px, clipped: no pixel. */
+.visually-hidden {
+position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
 .mark {
 width: 16px; height: 16px; flex: none; background: var(--text);
 -webkit-mask: var(--mark-img) center / contain no-repeat;
@@ -185,7 +191,7 @@ ul > li::before { top: 10px; }
 </style>
 </head>
 <body>
-<header class="bar"><div class="fade" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><div class="col"><a class="lockup" href="../" data-internal><span class="wordmark" role="img" aria-label="Nivora Research"></span></a><span class="bar-title" aria-hidden="true">Risk disclosure</span></div></header><main><div class="col"><h1>Risk disclosure</h1><p class="date">Last updated October 23, 2026</p><div class="doc"><section id="not-advice">
+<header class="bar"><div class="fade" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><div class="col"><a class="lockup" href="../" data-internal><span class="wordmark" aria-hidden="true"></span><span class="visually-hidden">Nivora Research</span></a><span class="bar-title" aria-hidden="true">Risk disclosure</span></div></header><main><div class="col"><h1>Risk disclosure</h1><p class="date">Last updated October 23, 2026</p><div class="doc"><section id="not-advice">
 <h2><span class="n">1.</span> Not investment advice</h2>
 <p class="loud">Nivora Research is not a broker-dealer, investment adviser or fiduciary, and is not registered as one with the SEC, FINRA or any state. Nothing on Nivora Research is a recommendation to buy, sell or hold any security or to pursue any strategy.</p>
 <p>Our analysis does not take into account your full financial situation, objectives or needs. Consider consulting a licensed professional before you act.</p>

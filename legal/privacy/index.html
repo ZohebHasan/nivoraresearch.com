@@ -114,6 +114,12 @@ display: block; height: 32px; width: calc(32px * 343 / 96); flex: none; backgrou
 -webkit-mask: var(--word-img) center / contain no-repeat;
 mask: var(--word-img) center / contain no-repeat;
 }
+/* Text a crawler and a screen reader read but nobody sees: the wordmark is a CSS mask with no
+text, so the lockup carries its name here. Out of flow (no flex gap), 1px, clipped: no pixel. */
+.visually-hidden {
+position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
 .mark {
 width: 16px; height: 16px; flex: none; background: var(--text);
 -webkit-mask: var(--mark-img) center / contain no-repeat;
@@ -185,7 +191,7 @@ ul > li::before { top: 10px; }
 </style>
 </head>
 <body>
-<header class="bar"><div class="fade" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><div class="col"><a class="lockup" href="../" data-internal><span class="wordmark" role="img" aria-label="Nivora Research"></span></a><span class="bar-title" aria-hidden="true">Privacy policy</span></div></header><main><div class="col"><h1>Privacy policy</h1><p class="date">Last updated December 5, 2026</p><div class="doc"><p>This Privacy policy explains how Nivora Research, Inc. (“Nivora”, “we” or “us”) collects, uses and shares information when you use the Nivora Research app, our websites and related services (the “Services”).</p>
+<header class="bar"><div class="fade" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><div class="col"><a class="lockup" href="../" data-internal><span class="wordmark" aria-hidden="true"></span><span class="visually-hidden">Nivora Research</span></a><span class="bar-title" aria-hidden="true">Privacy policy</span></div></header><main><div class="col"><h1>Privacy policy</h1><p class="date">Last updated December 5, 2026</p><div class="doc"><p>This Privacy policy explains how Nivora Research, Inc. (“Nivora”, “we” or “us”) collects, uses and shares information when you use the Nivora Research app, our websites and related services (the “Services”).</p>
 
 <section id="collect">
 <h2><span class="n">1.</span> Information we collect</h2>
